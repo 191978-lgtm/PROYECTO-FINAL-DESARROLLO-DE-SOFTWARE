@@ -1,0 +1,213 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{setspace}
+
+\title{\textbf{Capítulo Final: Implementación y Arquitectura del Sistema PLADDES}}
+\author{Sistema de trámite documentario virtual para la UNSAAC}
+\date{\today}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{PLADDES}
+\fancyhead[R]{Capítulo Final}
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+\maketitle
+
+\begin{spacing}{1.15}
+\begin{abstract}
+El presente documento describe de manera formal y técnica el desarrollo del sistema \textbf{PLADDES}, una plataforma web orientada a la gestión digital de trámites documentarios universitarios. El proyecto fue implementado con una arquitectura basada en componentes y capas bien diferenciadas: un frontend desarrollado en React con Tailwind CSS, un backend en Node.js y Express, y una base de datos relacional en MySQL, gestionada mediante Sequelize como ORM. El trabajo presentado evidencia la integración funcional de los módulos principales del sistema, así como la organización de la lógica de negocio que permite el registro, seguimiento, administración y soporte del flujo documental asociado a los procedimientos TUPA.
+\end{abstract}
+\end{spacing}
+
+\tableofcontents
+\newpage
+
+\section{Introducción}
+El crecimiento de los requerimientos administrativos universitarios ha motivado la adopción de soluciones digitales que permitan automatizar procesos de gestión documental y reducir la carga operativa en las unidades responsables. En este contexto, el proyecto \textbf{PLADDES} surge como una alternativa tecnológica para digitalizar el flujo de trámites y mejorar la experiencia de usuarios, administradores y personal de apoyo.
+
+La plataforma permite la consulta de procedimientos, el registro de solicitudes mediante un asistente guiado, la carga de documentos requeridos, el seguimiento del trámite mediante un código identificador y la gestión administrativa de estados y notificaciones. La solución se desarrolla bajo un enfoque de software modular, con una separación clara entre capa de presentación, capa de negocio y capa de persistencia.
+
+\section{Objetivo del Proyecto}
+El propósito general del sistema es apoyar la administración de trámites documentarios virtuales mediante una interfaz web accesible, una lógica de negocio robusta y una base de datos estructurada. De manera específica, el proyecto busca:
+
+\begin{itemize}[leftmargin=*]
+    \item ofrecer un catálogo digital de procedimientos institucionales,
+    \item permitir el registro de trámites mediante validaciones de información,
+    \item gestionar la carga de documentos adjuntos,
+    \item facilitar el seguimiento y consulta del estado del expediente,
+    \item automatizar la notificación del avance del trámite,
+    \item proporcionar una interfaz administrativa para la revisión y control de procesos.
+\end{itemize}
+
+\section{Metodología de Desarrollo}
+La implementación fue organizada bajo una arquitectura por capas, con énfasis en la separación de responsabilidades y la reutilización de componentes. El frontend se concentra en la interacción con el usuario, mientras que el backend actúa como el centro de procesamiento de datos y validaciones. La base de datos representa el almacenamiento persistente del sistema y se articula con el backend mediante Sequelize.
+
+El enfoque adoptado permite que cada funcionalidad se desarrolle de manera independiente, pero alineada con el flujo global del sistema. Esto facilita la mantenibilidad del código, la incorporación de nuevas reglas de negocio y la validación de casos reales durante la ejecución del proyecto.
+
+\section{Arquitectura General del Sistema}
+La solución presenta una arquitectura cliente-servidor basada en tres componentes principales:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Frontend}: desarrollado con React + Vite + Tailwind CSS, con páginas para landing, wizard, seguimiento, panel personal y administración.
+    \item \textbf{Backend}: desarrollado con Node.js + Express, responsable de ofrecer una API REST, gestionar sesiones, validar reglas del negocio y coordinar operaciones con la base de datos.
+    \item \textbf{Base de datos}: implementada en MySQL, con modelo relacional y manejo de entidades, relaciones y registros transaccionales.
+\end{itemize}
+
+Desde el punto de vista funcional, el flujo del sistema se ejecuta de la siguiente manera:
+
+\begin{enumerate}[leftmargin=*]
+    \item El usuario accede al catálogo de procedimientos a través de la interfaz web.
+    \item Selecciona un trámite y completa el proceso de registro mediante el wizard de cuatro pasos.
+    \item El backend recibe los datos, valida la información y procesa la creación del expediente.
+    \item Se almacenan los documentos adjuntos y se registra la información correspondiente en la base de datos.
+    \item El administrador puede visualizar la solicitud, cambiar su estado y generar reportes.
+\end{enumerate}
+
+\section{Frontend}
+El frontend constituye la capa de interacción directa con el usuario. Su desarrollo fue realizado con React, lo que permite una interfaz dinámica, modular y fácil de mantener. La integración con Tailwind CSS se utilizó para garantizar una presentación visual ordenada, adaptable y coherente con el propósito institucional del sistema.
+
+\subsection{Módulos visuales y funcionales}
+Dentro del frontend se implementaron los módulos principales del sistema:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Landing page}: permite explorar el catálogo de procedimientos TUPA.
+    \item \textbf{Wizard de registro}: guía el registro del trámite a través de varios pasos estructurados.
+    \item \textbf{Seguimiento}: permite consultar el estado del trámite mediante un código de seguimiento.
+    \item \textbf{Mi Panel}: ofrece una vista personal del usuario sobre sus solicitudes y notificaciones.
+    \item \textbf{Panel administrativo}: centraliza la operación de revisión, aprobación y gestión del expediente.
+    \item \textbf{Estado del servicio}: presenta la disponibilidad del sistema, incluyendo escenarios de mantenimiento programado.
+\end{itemize}
+
+La interfaz también incorpora componentes reutilizables tales como la barra de navegación, modal de inicio de sesión, badges de estado, tarjetas de procedimiento y gráficas de administración. Esto favorece la consistencia visual y la escalabilidad de la capa cliente.
+
+\section{Backend}
+La capa backend cumple un papel central dentro de la solución, ya que concentra la lógica de negocio, la seguridad y la comunicación con la base de datos. Se implementó bajo Node.js con Express, aprovechando su capacidad para construir APIs REST con alta flexibilidad y simplicidad.
+
+\subsection{Organización del proyecto}
+La estructura del backend fue dividida de forma modular para facilitar su mantenimiento y comprensión:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{src/app.js}: configuración principal de la aplicación Express.
+    \item \textbf{src/server.js}: inicialización del servidor y puerto de ejecución.
+    \item \textbf{src/config/db.js}: configuración de conexión con MySQL.
+    \item \textbf{src/controllers/}: lógica específica del dominio del sistema.
+    \item \textbf{src/routes/}: definición de endpoints públicos y protegidos.
+    \item \textbf{src/middleware/}: middleware para autenticación y control de acceso.
+    \item \textbf{src/utils/}: utilidades para envío de correos, manejo de archivos y funciones auxiliares.
+    \item \textbf{src/seed/}: carga inicial de datos de prueba y catálogo base.
+\end{itemize}
+
+\subsection{Controladores desarrollados}
+Entre los controladores principales del proyecto se encuentran:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{authController.js}: gestionar autenticación, roles y acceso al sistema.
+    \item \textbf{procedimientoController.js}: consultar procedimientos y requisitos del catálogo.
+    \item \textbf{tramiteController.js}: registrar y administrar la creación de trámites.
+    \item \textbf{adminController.js}: controlar la bandeja administrativa y la actualización de estados.
+    \item \textbf{reporteController.js}: gestionar reportes y exportaciones PDF/Excel.
+\end{itemize}
+
+Estos controladores permiten encapsular la lógica del negocio para que el flujo sea consistente y reutilizable en distintas interfaces.
+
+\subsection{Servicios complementarios}
+Además de los controladores, el backend incorpora servicios auxiliares para soporte de comunicación y archivos:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Nodemailer}: envío de notificaciones por correo.
+    \item \textbf{Upload manager}: procesamiento de documentos anexados al trámite.
+    \item \textbf{Helpers}: validaciones y operaciones comunes reutilizables.
+\end{itemize}
+
+\section{Base de Datos y Modelo Relacional}
+La persistencia del sistema se encuentra implementada en una base de datos relacional MySQL. Esta base permite representar con claridad los diferentes actores del sistema y las relaciones entre procedimientos, requisitos, trámites, pagos, documentos y notificaciones.
+
+\subsection{Entidades principales}
+El modelo de datos está conformado por las siguientes entidades:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Usuario}
+    \item \textbf{ProcedimientoTupa}
+    \item \textbf{Requisito}
+    \item \textbf{Tramite}
+    \item \textbf{DocumentoAdjunto}
+    \item \textbf{HistorialEstado}
+    \item \textbf{Pago}
+    \item \textbf{Notificacion}
+    \item \textbf{Dependencia}
+\end{itemize}
+
+Cada una de estas entidades participa en un flujo específico de la operación del sistema. El diseño relacional facilita la trazabilidad del trámite y el mantenimiento de un historial detallado de cambios de estado.
+
+\section{Sequelize como ORM}
+La capa de acceso a datos se administra mediante \textbf{Sequelize}, un ORM orientado a objetos para JavaScript y Node.js. Sequelize permite describir los modelos y sus relaciones dentro del proyecto sin necesidad de escribir manualmente todas las consultas SQL.
+
+\subsection{Uso y ventajas}
+El uso de Sequelize aporta diversas ventajas al desarrollo:
+
+\begin{itemize}[leftmargin=*]
+    \item simplificación de la interacción con la base de datos,
+    \item manejo de relaciones entre entidades,
+    \item reutilización de consultas y operaciones CRUD,
+    \item mantenimiento más ordenado del código,
+    \item capacidad de trabajar con datos de prueba mediante seeders y modelos definidos en el código.
+\end{itemize}
+
+En el proyecto, Sequelize es responsable de definir los modelos de cada entidad, establecer asociaciones entre ellas y generar las estructuras iniciales de la base de datos. De esta manera, la lógica de persistencia queda encapsulada y desacoplada de las rutas y controladores del backend.
+
+\subsection{Modelos principales definidos con Sequelize}
+Los modelos entregados por el proyecto incluyen:
+
+\begin{itemize}[leftmargin=*]
+    \item \texttt{Usuario.js}
+    \item \texttt{ProcedimientoTupa.js}
+    \item \texttt{Requisito.js}
+    \item \texttt{Tramite.js}
+    \item \texttt{DocumentoAdjunto.js}
+    \item \texttt{HistorialEstado.js}
+    \item \texttt{Pago.js}
+    \item \texttt{Notificacion.js}
+    \item \texttt{Dependencia.js}
+\end{itemize}
+
+\section{Reglas de Negocio y Validaciones}
+El sistema incorpora validaciones funcionales para reforzar la integridad de los datos en el flujo de registro. Estas validaciones incluyen la verificación del formato de DNI, de correo electrónico, de número telefónico, la obligatoriedad de documentos de soporte y la exigencia de una clave de pago en trámites que lo requieran.
+
+Este conjunto de validaciones se aplica tanto en la interfaz como en el servidor, con la finalidad de prevenir inconsistencias en la información ingresada por el usuario y garantizar un proceso más confiable.
+
+\section{Estado del Servicio y Mantenimiento}
+Una mejora relevante del sistema es la incorporación de un estado público del servicio, de modo que el usuario pueda conocer si la plataforma se encuentra operativa o si existe un periodo de mantenimiento programado. Esta funcionalidad aporta un nivel adicional de transparencia, especialmente cuando se requiere un mantenimiento solicitado por el administrador o cuando la plataforma presenta una interrupción temporal.
+
+\section{Resultados Obtenidos}
+El proyecto presenta un conjunto de resultados concretos en términos de funcionalidad y organización técnica:
+
+\begin{itemize}[leftmargin=*]
+    \item sistema con catálogo digital de procedimientos,
+    \item flujo de registro de trámites con datos y documentos validados,
+    \item seguimiento de expedientes por código identificador,
+    \item panel administrativo para gestión de estados,
+    \item notificaciones automáticas por correo,
+    \item exportación de reportes en PDF y Excel,
+    \item gestión de la disponibilidad del servicio mediante estado público.
+\end{itemize}
+
+Estos resultados reflejan una solución tecnológica completa y coherente con los objetivos iniciales del proyecto.
+
+\section{Conclusión}
+El sistema \textbf{PLADDES} se encuentra en una etapa avanzada de implementación y demuestra una correcta integración entre frontend, backend, base de datos y ORM. La organización del proyecto en capas y la utilización de tecnologías modernas permiten garantizar una solución modular, escalable y apropiada para la gestión documental universitaria.
+
+El uso de React para la interfaz gráfica, Express para la API, MySQL para la persistencia y Sequelize como herramienta de modelado relacional constituyen una combinación tecnológica sólida y adecuada para el alcance del proyecto. En conjunto, estas decisiones fortalecen tanto la mantenibilidad del sistema como la presentación de resultados para fines académicos y de sustentación.
+
+\end{document}

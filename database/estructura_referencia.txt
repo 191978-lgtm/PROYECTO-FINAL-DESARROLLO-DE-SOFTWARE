@@ -1,0 +1,107 @@
+TABLE_NAME	COLUMN_NAME	COLUMN_TYPE	IS_NULLABLE	COLUMN_KEY
+dependencia	id_dependencia	int(11)	NO	PRI
+dependencia	nombre	varchar(150)	NO	
+dependencia	descripcion	text	YES	
+dependencia	tipo	enum('facultad','oficina','escuela','vicerrectorado')	YES	
+dependencia	id_padre	int(11)	YES	MUL
+dependencia	created_at	datetime	NO	
+dependencia	updated_at	datetime	NO	
+documento_adjunto	id_documento	int(11)	NO	PRI
+documento_adjunto	id_tramite	int(11)	NO	MUL
+documento_adjunto	id_requisito	int(11)	YES	MUL
+documento_adjunto	nombre_archivo	varchar(200)	NO	
+documento_adjunto	ruta_archivo	varchar(500)	NO	
+documento_adjunto	tipo_mime	varchar(50)	YES	
+documento_adjunto	tamanio_bytes	int(11)	YES	
+documento_adjunto	fecha_carga	datetime	YES	
+documento_adjunto	validado	tinyint(1)	YES	
+documento_adjunto	obs_validacion	text	YES	
+documento_adjunto	created_at	datetime	NO	
+documento_adjunto	updated_at	datetime	NO	
+historial_estado	id_historial	int(11)	NO	PRI
+historial_estado	id_tramite	int(11)	NO	MUL
+historial_estado	id_usuario_admin	int(11)	YES	MUL
+historial_estado	estado_anterior	varchar(30)	YES	
+historial_estado	estado_nuevo	varchar(30)	NO	
+historial_estado	comentario	text	YES	
+historial_estado	id_dep_destino	int(11)	YES	MUL
+historial_estado	fecha_cambio	datetime	YES	
+historial_estado	created_at	datetime	NO	
+historial_estado	updated_at	datetime	NO	
+notificacion	id_notificacion	int(11)	NO	PRI
+notificacion	id_usuario	int(11)	YES	MUL
+notificacion	id_tramite	int(11)	YES	MUL
+notificacion	asunto	varchar(200)	YES	
+notificacion	mensaje	text	YES	
+notificacion	canal	enum('email','sistema')	YES	
+notificacion	leida	tinyint(1)	YES	
+notificacion	enviada	tinyint(1)	YES	
+notificacion	fecha_envio	datetime	YES	
+notificacion	created_at	datetime	NO	
+notificacion	updated_at	datetime	NO	
+pago	id_pago	int(11)	NO	PRI
+pago	id_tramite	int(11)	NO	MUL
+pago	clave_pago	varchar(20)	NO	
+pago	monto	decimal(8,2)	YES	
+pago	fecha_pago	datetime	YES	
+pago	estado_pago	enum('pendiente','verificado','invalido')	YES	
+pago	voucher_ruta	varchar(500)	YES	
+pago	verificado_por	int(11)	YES	MUL
+pago	fecha_verificacion	datetime	YES	
+pago	created_at	datetime	NO	
+pago	updated_at	datetime	NO	
+procedimiento_tupa	id_procedimiento	int(11)	NO	PRI
+procedimiento_tupa	codigo	varchar(20)	NO	UNI
+procedimiento_tupa	nombre	varchar(200)	NO	
+procedimiento_tupa	seccion	enum('Grados y Titulos','Certificados','Documentos Varios','Tramites Administrativos','Publico en General')	NO	
+procedimiento_tupa	rol_solicitante	enum('estudiante','docente','publico','todos')	YES	
+procedimiento_tupa	costo	decimal(8,2)	YES	
+procedimiento_tupa	plazo_dias	int(11)	YES	
+procedimiento_tupa	silencio_admin	enum('positivo','negativo')	YES	
+procedimiento_tupa	vigente	tinyint(1)	YES	
+procedimiento_tupa	resolucion_ref	varchar(100)	YES	
+procedimiento_tupa	id_dep_destino	int(11)	YES	MUL
+procedimiento_tupa	descripcion	text	YES	
+procedimiento_tupa	created_at	datetime	NO	
+procedimiento_tupa	updated_at	datetime	NO	
+requisito	id_requisito	int(11)	NO	PRI
+requisito	id_procedimiento	int(11)	NO	MUL
+requisito	descripcion	varchar(300)	NO	
+requisito	tipo	enum('documento','pago','declaracion')	YES	
+requisito	formato_aceptado	varchar(50)	YES	
+requisito	obligatorio	tinyint(1)	YES	
+requisito	orden	smallint(6)	YES	
+requisito	created_at	datetime	NO	
+requisito	updated_at	datetime	NO	
+tramite	id_tramite	int(11)	NO	PRI
+tramite	codigo_seguimiento	varchar(20)	NO	UNI
+tramite	id_usuario	int(11)	YES	MUL
+tramite	id_procedimiento	int(11)	NO	MUL
+tramite	interesado_nombres	varchar(200)	NO	
+tramite	interesado_dni	varchar(8)	NO	
+tramite	interesado_email	varchar(150)	NO	
+tramite	interesado_telefono	varchar(15)	YES	
+tramite	tipo_solicitante	enum('estudiante','docente','publico')	YES	
+tramite	asunto	varchar(300)	YES	
+tramite	obs_solicitante	text	YES	
+tramite	estado	enum('registrado','en_revision','observado','aprobado','completado','archivado')	YES	
+tramite	fecha_registro	datetime	YES	
+tramite	fecha_limite	date	YES	
+tramite	declaracion_jurada	tinyint(1)	YES	
+tramite	id_dep_actual	int(11)	YES	MUL
+tramite	created_at	datetime	NO	
+tramite	updated_at	datetime	NO	
+usuario	id_usuario	int(11)	NO	PRI
+usuario	nombres	varchar(100)	NO	
+usuario	apellidos	varchar(100)	NO	
+usuario	dni	varchar(8)	YES	UNI
+usuario	email	varchar(150)	NO	UNI
+usuario	telefono	varchar(15)	YES	
+usuario	codigo_univ	varchar(20)	YES	
+usuario	password_hash	varchar(255)	NO	
+usuario	rol	enum('estudiante','docente','admin','superadmin','publico')	YES	
+usuario	sede	enum('Cusco','Sicuani','Canas','Espinar','Puerto Maldonado','Santo Tomas','Andahuaylas')	YES	
+usuario	activo	tinyint(1)	YES	
+usuario	id_dependencia	int(11)	YES	MUL
+usuario	created_at	datetime	NO	
+usuario	updated_at	datetime	NO	

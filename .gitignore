@@ -1,0 +1,30 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno privadas
+.env
+.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+
+# Permitir plantillas de variables
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Build outputs
+frontend/dist/
+
+# Archivos subidos por usuarios
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs y caché
+*.log
+npm-debug.log*
+.vite/
+.vercel/
+.DS_Store
+Thumbs.db
